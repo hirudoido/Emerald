@@ -552,6 +552,28 @@ top: 30px; /* 上から10px */
   filter: drop-shadow(0 0 5px gold) !important;
 
 }
+/* 遊び方説明のオーバーレイ */
+#helpOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75); /* 背景を少し暗くして画像を目立たせる */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1500; /* モード選択(100)やショップ(200)より手前、リサイズハンドル(2000)より奥 */
+  cursor: pointer;
+}
+
+#helpOverlay img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain; /* 比率を崩さず枠内に収める */
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+}
 </style>
 </head>
 <body>
@@ -593,12 +615,16 @@ top: 30px; /* 上から10px */
       <h2>おみくじ仕分け</h2>
       <button id="endlessBtn" class="menu-btn">エンドレス</button>
       <button id="startBtn" class="menu-btn">スタート</button>
-      <button class="menu-btn">今はなし</button>
+      <button id="helpBtn" class="menu-btn">遊び方</button>
     </div>
 
   <div id="resizeHandle"></div>
 
   </div>
+
+<div id="helpOverlay" style="display: none;">
+  <img src="1.png" alt="遊び方説明"> <!-- ※実際の説明画像のパスに変更してください -->
+</div>
 
 <div id="resultScreen" style="display: none;">
   <h2>業務終了</h2>
@@ -656,7 +682,14 @@ let gameTimerId = null;        // メインタイマー（一元管理）
 let RealtimeId = null; 
 function startSequence() {
   // --- 1. 要素の安全な取得チェック ---
+  // 万が一説明画像が開いたままスタートしても強制的に閉じる
+  const helpOverlay = document.getElementById("helpOverlay");
+  if (helpOverlay) {
+    helpOverlay.style.display = "none";
+  }
+
   const ui = {
+    
     modeSelect: document.getElementById("modeSelect"),
     info: document.getElementById("info"),
     shop: document.getElementById("shopContainer"),
@@ -1883,6 +1916,21 @@ window.addEventListener("touchmove", doResize, { passive: false });
 
 window.addEventListener("mouseup", stopResize);
 window.addEventListener("touchend", stopResize);
+// 1. 「遊び方（今はなし）」ボタンと説明画像のイベント設定
+const helpBtn = document.getElementById("helpBtn");
+const helpOverlay = document.getElementById("helpOverlay");
+
+if (helpBtn && helpOverlay) {
+  // ボタンを押したら表示
+  helpBtn.onclick = () => {
+    helpOverlay.style.display = "flex";
+  };
+
+  // 画像（または背景）をタップしたら消す
+  helpOverlay.onclick = () => {
+    helpOverlay.style.display = "none";
+  };
+}
 // 読み込み完了した画像を保持しておくオブジェクト（キャッシュ）
 const imageCache = {};
 
