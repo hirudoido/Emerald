@@ -8,7 +8,7 @@ const PARAMS = {
   friction: 0.99,         // 空気抵抗（はじいた後の減速比。1に近づくほど止まらない）
   tossPower: 1.0005,         // はじく強さの倍率
   bounceLimit: -0.1,      // 壁に当たった時の跳ね返り係数
-  gameTime: 5,            // 制限時間（秒）
+  gameTime: 40,            // 制限時間（秒）
 };
 
 // おみくじの種類と報酬の設定
@@ -68,17 +68,19 @@ let missionGoal = 0;
 let missionProgress = 0;  
 
 const MISSIONS = [
-  { text: "「大吉」を入れろ",         type: "daikichi",  count: 2, time: 50 },
-  { text: "「凶」を入れろ",           type: "kyo",       count: 2, time: 55 },
-  { text: "「お金」を稼げ",          type: "money",     count: 15, time: 55 },
-  {text: "「大吉」「凶」以外を入れろ",type: "not_special", count: 2, time: 53 },
+  { text: "「大吉」を入れろ",         type: "daikichi",  count: 3, time: 50 },
+  { text: "「凶」を入れろ",           type: "kyo",       count: 3, time: 55 },
+  { text: "「お金」を稼げ",          type: "money",     count: 20, time: 55 },
+  {text: "「大吉」「凶」以外を入れろ",type: "not_special", count: 3, time: 53 },
   { text: "種類問わず入れろ",   type: "total_count", count: 5, time: 54 },
-  {  text: "得する方に入れろ",     type: "side_check", count: 2, time: 55 },
+  {  text: "得する方に入れろ",     type: "side_check", count: 3, time: 55 },
   {  text: "ショップで買い物しろ", type: "shop_action", count: 1, time: 50 },
   {  text: "皿を10個以下で保て",   type: "keep_limit", count: 2,  time: 54 },
 ];
 // 1. ゲームで使う画像を一覧にする
 const imagePaths = [
+      "./mikuji/good.png",
+    "./mikuji/bad.png",
   "./mikuji/Zouka.png",
   "./mikuji/Daikiti.png",
   "./mikuji/Entyou.png",
